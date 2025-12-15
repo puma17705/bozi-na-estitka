@@ -1,0 +1,341 @@
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: whitesmoke;
+}
+
+
+.bozic{
+    position: relative;
+    width:500px;
+    height:600px;
+    transform-style: preserve-3d;
+    perspective: 2500px; 
+    transition: .3s;  
+}
+.izvana{
+    overflow: hidden;                                 /*da se ne vide pahulje dok stavim*/
+    position: relative;                               /*element je pozicioniran relativno u odnosu na svoj normalni položaj u dokumentu, element ostaje na svojem mjestu, ali ga se može pomicati s top,left,...*/
+    width: 350px;                                     /*dimenzije za plavi okvir*/
+    height: 400px;                                    /*dimenzije za plavi okvir*/
+    background-color: #9ceaef;
+    box-shadow: 15px 1px 50px rgba(0,0,0,.2);         /*veličina pa boja sijene*/
+    transform-origin: left;
+    transition: transform 1s ease;
+}
+
+.izvana:before{                                        /*nevidljiv element koji css stvori sam (pesudo elemen), stavlja se na početak elementa u htmlu (pseudo element ne moraš imati u HTML-u — browser ga sam doda), može sadržavati tekst, sliku, dekoraciju, oblik...*/
+    content:"";                                       /*before se ne vidi bez nekog contenta, sad je prazan, ali može i pisati neki tekst*/
+    position: absolute;                               /*ono će se pozicionirati u odnosu na ovaj element, a ne na čitavu stranicu, stavlja se uz before i content*/
+    width: 400px;
+    height: 150px;
+    background-color: white;
+    border-radius: 50%;                               /*pomoću width i height smo stvorili pravokutnik, a pomoću apsolute je smješteni unutar plavog kvadrata, a border-radius: 50% znači da će zaobliti rubove da nastane krug*/
+    top: 290px;                                
+    left: -25px;
+    box-shadow: -130px -10px #f8f9fa, 80px -20px #e9ecef;    /*pomak sjene horizontalno, vertikalno i boja, prva ide ulijevo i gore, a druga desno i gore*/
+}
+
+.izvana:after{                                         /*stvara pseudo element koji se ubacuje na kraj sadržaja nekog elementa isto kao i before*/
+    content:"";                                       /*isto kao i za before*/
+    position: absolute;                               /*isto kao i za before*/
+    background-color: rgba(0,0,0,.2);                 /*tri nule znači crna boja, a 0.2 označava 20% neprozirnosti tako da se dobije siva*/
+    width: 100px;
+    height: 20px;
+    border-radius: 50%;
+    top: 300px;
+    left: 130px;
+}
+
+
+.drvo{
+  position: relative;
+  width: 20px;
+  height: 40px;                 
+  background-color: #bc6c47;              
+  top: 270px;
+  left: 170px;
+  box-shadow: inset 0 25px rgba(0,0,0,.5);        /*inset znači da sjena ide iznutra,0 je horizontalni pomak, 25px je vertikalni pomak (sjena je pomaknuta gore?, pa izgleda kao da dolazi s vrha), boja je crna s 50% neprozirnosti*/
+  z-index: 1;                                     /*postavlja element iznad elemenata koji imaju manji z-index*/
+}
+
+.drvo:before{
+  content:"";
+  position: absolute;  
+  border-style: solid;
+  border-color: transparent transparent #8fb440 transparent;   /*samo donji rub ima boje i trokut je usmjeren tako prema gore jer obojeni rub mora biti obojen suprotno kako ide vrh*/
+  border-width: 0 50px 60px 50px;                              /*gornji rub ne postoji, ovakav zapis u kombinaciji s ovim iznad se koristi da se dobije trokut po receptu*/
+  top: -40px;
+  left: -40px;
+  filter: drop-shadow(0 -30px #8fb440) drop-shadow(0 -30px #8fb440);   /*duplikacija trokuta, stavlja se fiter je box-shadow radi samo na pravokutnim oblicima*/
+}
+
+.drvo:after{
+  content:"";
+  position: absolute; 
+  width: 15px;
+  height: 15px;  
+  background-color: #ae2012;
+  border-radius: 50%;                             /*napravljen je krug*/
+  box-shadow: -25px -20px #e9d8a6, 35px -30px #0a9396, 10px -40px #ee9b00, -15px -60px #ae2012, 25px -70px #e9d8a6, 0 -85px #0a9396;   /*dupliciranje kruga u različitim bojama*/
+  animation: lampice 3s linear infinite 3s;       /*ime animacije, trajanje, timing funkcija- brzina je konstantna, beskonačno ponavljanje, odgoda prije nego animacija počne*/
+}
+
+@keyframes lampice{                               /*definira animaciju po ključnim koracima*/
+    0%, 20%, 40%, 60%, 80%, 100%{                 /*postotci znače da u tim trenucima animacije element ima isto stanje, stvara efekt treptanja*/
+        background-color: #ae2012;
+        box-shadow: -25px -20px #e9d8a6, 35px -30px #0a9396, 10px -40px #ee9b00, -15px -60px #ae2012, 25px -70px #e9d8a6, 0 -85px #0a9396;
+    }
+    
+    10%, 30%, 50%, 70%, 90%{                      /*drugo stanje lampica, svijetle naizmjenično*/
+        background-color: #e9d8a6;                /*backgroud-color mora biti različiti kko bi osnovni element isto trepetao, a ne samo kopije*/
+        box-shadow: -25px -20px #0a9396, 35px -30px #ee9b00, 10px -40px #0a9396, -15px -60px #ee9b00, 25px -70px #ae2012, 0 -85px #e9d8a6;
+    }
+}
+
+.snijeg, .snijeg:before{                          /*vrijedi za oba dva elementa*/
+  position: absolute; 
+  width: 8px;
+  height: 8px;  
+  border-radius: 50%;
+  top: -50px;                                     /*pomak elementa za 50px prema gore*/
+  box-shadow: 30px -40px white, 100px 10px white, 150px -10px white, 200px -20px white, 300px -30px white, 40px -20px white, 330px 10px white;
+  filter: drop-shadow(0 -100px white) drop-shadow(-20px -150px white);      /*prva 100px iznad elementa, druga 150px gore i 20px ulijevo */
+  animation: padanje 5s linear infinite 2s;       /*isto kao i za kuglice*/ 
+}
+  
+.snijeg{ 
+   opacity: .7;                                   /*snijeg ima 70% prozirnosti*/
+}
+
+.snijeg:before{
+  content:"";
+  opacity: .5;                                   /*ima 50% prozirnosti*/
+  animation-delay: 4.5s;                         /*ovo omogućuje raspršeni i prirodniji efekt: ne sve pahulje počinju u isto vrijeme*/
+}
+
+@keyframes padanje{
+    0% {top:-50px;}                              /*početno element je 50px iznad svoje normalne pozicije*/
+    100% {top:400px;}                            /*završno element je 400px niže (padne prema dolje)*/
+}
+
+.zelje{
+   color:white;
+   position: relative;
+   width: 400px;                                /*element je širok 350px, važno za animacije, overflow ili oblikovanje teksta*/
+   top: -25px;
+}
+
+.zelja, .sretan, .bozic1{
+    position: relative;                         /*ova kombinacija omogućuje kontrolirane animirane ulaske teksta*/
+    overflow: hidden;
+}
+
+.zelja{
+    font-size: 40px;
+    height: 40px;                              /*element ima fiksnu visinu 20px*/
+}
+
+.sretan{
+    top: 0;
+    height: 50px;                             /*element ima fiksnu visinu 30px*/
+}
+
+.bozic1{
+    top: 0;
+    height: 60px;                             /*element ima fiksnu visinu 40px*/
+}
+
+.zelja:before, .sretan:before, .bozic1:before {     /*kod animacija bole koristiti before bez da se mijenja html*/
+    text-align: center;
+    position: absolute;
+    width: 350px;
+    opacity: 0
+}
+
+.zelja:before {
+    content: "ŽELIM TI"; 
+    top: 10px;                                     /*animacije počinje na 20px*/
+    animation-name: slideUp;
+    animation-duration: 0.4s;
+    animation-timing-function: ease;               /*animacija počinje polako, ubrzava, pa usporava (glatki efekt)*/
+    animation-fill-mode: forwards;                 /*kada animacija završi, pseudo-element ostaje u završnom stanju animacije (ne vraća se u početno)*/
+} 
+
+.sretan:before {
+    content: "SRETAN";
+    font-size: 50px;
+    top: 20px;
+    animation-name: slideUpTwo;
+    animation-duration: 0.4s;
+    animation-timing-function: ease;
+    animation-delay: 0.4s;
+    animation-fill-mode: forwards; 
+}
+
+.bozic1:before {
+    content: "BOŽIĆ";
+    font-size: 60px;
+    top: 20px;
+    animation-name: slideUpThree;
+    animation-duration: 0.4s;
+    animation-timing-function: ease;
+    animation-delay: 0.8s;
+    animation-fill-mode: forwards; 
+}
+
+@keyframes slideUp {
+    0% {transform: translateY(0);}                            /*element je na svojoj početnoj vertikalnoj poziciji*/
+    100% {transform: translateY(-13px); opacity:1;}           /*element se pomiče 20px prema gore, opacity: 1 → osigurava da je element potpuno vidljiv nakon animacije*/
+}
+
+@keyframes slideUpTwo {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-23px); opacity:1;}
+}
+
+@keyframes slideUpThree {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-23px); opacity:1;}
+}
+
+.iznutra{
+    position: absolute;
+    background-color: white;
+    width: 350px;
+    height: 400px;
+    z-index: -1;
+    left: 0;
+    top: 0;
+    box-shadow: inset 100px 20px 100px rgba(0,0,0,0.1); 
+       
+}
+
+.iznutra:before{
+    content:"";
+    position: absolute;
+    width: 330px;
+    height: 380px;
+    background-color: #9ceaef;
+    top:10px;
+    left:10px;
+}
+
+input#otvoreno{
+    display: none;
+}
+
+.otvoreno{
+    position: absolute;
+    width:350px;
+    height:400px;
+    left:0;
+    top:0;
+    background-color: transparent;
+    z-index:6;
+    cursor:pointer;
+}
+
+#otvoreno:checked ~ .izvana {
+    transform: rotateY(-155deg);
+    box-shadow: inset 100px 20px 100px rgba(0,0,0,.13), 30px 0 50px rgba(0,0,0,0.1);
+}
+
+.naslov{
+    position: absolute;
+    color: white;
+    font-size: 25px;
+    font-family: Comic Sans MS;
+    line-height: 30px;
+    text-align: center;
+    top: 100px;
+    width: 300px;
+    left: 25px;
+}
+
+.poklon{
+    position: absolute;
+    border:4px solid #ae2012;
+    width:60px;
+    height:60px;
+    left:140px;
+    top:250px;
+    background-color: #d99182;
+}
+
+.poklon:before, .poklon:after{
+    content:"";
+    position: absolute;
+}
+
+.poklon:before{
+    width:60px;
+    height:4px;
+    top:29px;
+    background-color: #992008;
+}
+
+.poklon:after{
+    width:4px;
+    height:60px;
+    left:29px;
+    background-color: #ab402b;
+}
+
+.masna{
+   position: absolute; 
+}
+
+.masna:before, .masna:after{
+    content:"";
+    position: absolute;
+    width:14px;
+    height:14px;
+    border: 4px solid #e6c220;
+    border-radius: 50%;
+    top:228px;
+    left:153px;
+}
+
+.masna:before{
+    transform: skew(20deg, 18deg);
+    left:153px;
+}
+
+.masna:after{
+    transform: skew(-20deg, -18deg);
+    left:173px;
+}
+
+.zvjezde{
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.zvjezde:before{
+    content: "★";
+    position: absolute;
+    font-size: 20px;          /* veće zvijezde */
+    color: #ffb703;           /* jača, tamnija žuta */
+
+    /* 1 + 9 = 10 zvjezdica, približno kao na slici */
+    text-shadow:
+        40px 43px  #ffb703,   
+        120px 45px #fff78c,   
+        140px -6px #ffb703,   
+        240px 40px #ffd000,
+        275px 20px #ffb703,
+
+        88px 10px  #ffd000,
+        38px -8px  #fff78c,
+        220px -7px #fff78c,
+        185px 22px #ffe066;
+
+    filter: drop-shadow(0 0 3px rgba(255, 200, 0, 0.7));
+}
+
